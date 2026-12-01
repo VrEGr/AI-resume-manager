@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR-manager | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="btn-header" id="auth-buttons">
+            <a href="/login"><button class="btn-header">Войти</button></a>
+            <a href="/register"><button class="btn-header">Зарегистрироваться</button></a>
+        </div>
+        <div class="btn-header user-info" id="user-info">
+            <span id="welcome-text"></span>
+            <button class="btn-header" id="btn-logout">Выйти</button>
+        </div>
+    </header>
+
+    <h1 id="h1-main">Составим промпт?</h1>
+    <h2 id="h2-main">Кто вы?</h2>
+
+    <div class="button-container">
+        <button class="btn" id="btn-left">Я хочу создать резюме</button>
+        <button class="btn" id="btn-right">Я работодатель</button>
+    </div>
+
+    <div id="resume-section" class="action-section">
+        <div class="chat-container">
+            <div class="chat-input-box">
+                <textarea id="resume-input" placeholder="Опишите себя: Опыт, место работы..." rows="1"></textarea>
+                <button id="btn-send-resume">Далее</button>
+            </div>
+            <div id="resume-preview">
+                <h3>Составленное резюме:</h3>
+                <div id="resume-text"></div>
+                <div class="resume-actions">
+                    <button class="btn" id="btn-save-resume">Сохранить в БД</button>
+                    <button class="btn" id="btn-download-docx">Скачать .docx</button>
+                    <button class="btn" id="btn-download-pdf">Скачать .pdf</button>
+                    <button class="btn" id="btn-download-xlsx">Скачать .xlsx</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="employer-section" class="action-section">
+        <div class="chat-container">
+            <div class="formats-title">Загрузите готовые документы:</div>
+
+            <div class="dropzone" id="dropzone">
+                <p>Drop your files here (PDF, DOCX, TXT) - можно несколько файлов</p>
+                <input type="file" id="file-input" multiple accept=".pdf,.docx,.txt">
+            </div>
+
+            <div id="uploaded-files"></div>
+
+            <div class="requirements-block">
+                <label for="employer-requirements">Опишите требования к кандидату:</label>
+                <textarea id="employer-requirements" placeholder="Например: ищу middle frontend разработчика с опытом React от 2 лет, знание TypeScript обязательно..."></textarea>
+            </div>
+
+            <button class="btn" id="btn-analyze-files">Проанализировать файлы нейросетью</button>
+
+            <div id="employer-analysis-result"></div>
+            <button class="btn" id="btn-save-report" style="display:none; margin-top:10px; background:#A63D55;">Сохранить отчёт</button>
+
+            <div class="hidden-textarea" id="employer-textarea-container">
+                <textarea id="employer-textarea" placeholder="Описание вакансии..."></textarea>
+                <button id="btn-send-employer">Отправить</button>
+                <button class="btn" id="btn-match-candidates">Подобрать кандидатов</button>
+                <div id="match-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading-overlay">
+        <div class="loading-spinner-wrap">
+            <div class="loading-pulse"></div>
+            <div class="loading-spinner"></div>
+        </div>
+        <div id="loading-text">Инициализация...</div>
+        <div class="loading-bar-track">
+            <div id="loading-bar"></div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js?v=4"></script>
+</body>
+</html>

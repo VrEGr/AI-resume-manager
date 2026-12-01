@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR-manager | registration</title>
+</head>
+<body>
+    <div class="reg">
+        <div class="back-btn">
+            <a href="/">
+                <button id="icon-back-btn">
+                        <img src="back-image-btn.png" id="icon-back">
+                </button>
+            </a>
+        </div>
+        <form id="registerForm" class="reg-form">
+            <h2 class="reg-title">Регистрация</h2>
+            <hr class="reg-line">
+
+            <div class="form-group">
+                <label for="username">Имя пользователя</label>
+                <input type="text" id="username" required placeholder="введите имя" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Электронная почта</label>
+                <input type="email" id="email" required placeholder="example@email.com" autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label for="role">Кто вы?</label>
+                <select id="role" style="width: 100%; height: 42px; padding: 0 12px; font-size: 15px; border: 1px solid #b8a888; border-radius: 8px; background-color: #f8f3e6; color: #2d2418;">
+                    <option value="resume_user">Соискатель (ищу работу)</option>
+                    <option value="business_user">Работодатель (ищу сотрудников)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" required placeholder="ваш пароль">
+            </div>
+
+            <div class="form-group">
+                <label for="password_confirm">Повторите пароль</label>
+                <input type="password" id="password_confirm" required placeholder="повторите ваш пароль">
+            </div>
+
+            <button type="submit" class="reg-btn">Зарегистрироваться</button>
+        </form>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>

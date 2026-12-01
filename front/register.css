@@ -1,0 +1,129 @@
+.reg {
+    background-color: #E8DCC0;
+    width: 100%;
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 32px 36px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(89, 100, 71, 0.30);
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.reg-form { display: flex; flex-direction: column; }
+.reg-title { margin: 0 0 8px; font-size: 24px; font-weight: 600; color: #A63D55; text-align: center; }
+.reg-line { border: none; border-top: 1px solid #A63D55; margin: 0 0 24px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 6px; font-size: 14px; color: #596447; }
+
+/* Стили для ВСЕХ полей ввода (включая email) */
+.reg input[type="text"],
+.reg input[type="email"],
+.reg input[type="password"] {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 15px;
+    border: 1px solid #b8a888;
+    border-radius: 8px;
+    outline: none;
+    background-color: #f8f3e6;
+    color: #2d2418;
+    box-sizing: border-box;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.reg input[type="text"]:focus,
+.reg input[type="email"]:focus,
+.reg input[type="password"]:focus {
+    border-color: #A63D55;
+    box-shadow: 0 0 0 3px rgba(166, 61, 85, .20);
+}
+
+.reg-btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #A63D55;
+    color: #E8DCC0;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.reg-btn:hover  { background: #8a3348; }
+.reg-btn:active { background: #6f2938; }
+.btn-registration { display: flex; align-items: center; justify-content: center; gap: 1px; }
+.btn-reg { border: none; background-color: rgba(255, 255, 255, 0); color: #596447; font-family: Arial; font-size: 16px; transition: 0.2s; }
+.btn-reg:hover { border: none; text-decoration: none; color: #A63D55; transition: 0.2s; }
+.back-btn { margin-left: 0px; margin-right: auto; }
+#icon-back-btn { border: none; background-color: rgba(255, 255, 255, 0); transition: 0.2s; }
+#icon-back-btn:hover { opacity: 0.55; transition: 0.2s; }
+#icon-back { display: flex; width: 25px; height: 25px; }
+
+/* ====================================================
+   СТИЛИ ДЛЯ КРАСИВОГО КАСТОМНОГО ALERT (МОДАЛЬНОГО ОКНА)
+   ==================================================== */
+.custom-alert-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(45, 36, 24, 0.6); /* Затемнение */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(2px);
+}
+
+.custom-alert-overlay.show { opacity: 1; }
+
+.custom-alert-box {
+    background-color: #E8DCC0;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid #A63D55;
+}
+
+.custom-alert-overlay.show .custom-alert-box { transform: scale(1); }
+
+.custom-alert-title {
+    color: #A63D55;
+    font-size: 22px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.custom-alert-message {
+    color: #596447;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.custom-alert-btn {
+    background-color: #A63D55;
+    color: #E8DCC0;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.custom-alert-btn:hover { background-color: #8a3348; }
